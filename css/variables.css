@@ -1,0 +1,78 @@
+:root {
+  /* Identidad basada en el logo presentado por el cliente */
+  --color-marca: #542a20;
+  --color-marca-oscuro: #351812;
+  --color-marca-suave: #754936;
+  --color-dorado: #b68a52;
+  --color-dorado-claro: #e7c18b;
+  --color-fondo-calido: #d9b38a;
+
+  /* Superficies y texto */
+  --color-fondo: #f8f6f2;
+  --color-superficie: #ffffff;
+  --color-superficie-calida: #fbf7f1;
+  --color-texto: #2d2522;
+  --color-texto-suave: #675b56;
+  --color-borde: #ddd5cf;
+  --color-borde-fuerte: #bcaea5;
+
+  /* Estados */
+  --color-enfasis: #542a20;
+  --color-enfasis-hover: #432119;
+  --color-seleccion: #542a20;
+  --color-seleccion-fondo: #f6eee7;
+  --color-exito: #26704d;
+  --color-exito-fondo: #edf7f1;
+  --color-error: #a12d2d;
+  --color-error-fondo: #fdf1f1;
+  --color-info: #365c72;
+  --color-info-fondo: #edf4f7;
+  --color-blanco: #ffffff;
+
+  /* Tipografia */
+  --fuente-principal: "Segoe UI", Arial, sans-serif;
+  --peso-regular: 400;
+  --peso-medio: 600;
+  --peso-negrita: 700;
+
+  /* Escala tipografica mobile-first */
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.875rem;
+  --texto-base: 1rem;
+  --texto-lg: 1.125rem;
+  --texto-xl: 1.25rem;
+  --texto-2xl: 1.5rem;
+  --texto-3xl: 2rem;
+
+  /* Espaciado */
+  --espacio-1: 0.25rem;
+  --espacio-2: 0.5rem;
+  --espacio-3: 0.75rem;
+  --espacio-4: 1rem;
+  --espacio-5: 1.25rem;
+  --espacio-6: 1.5rem;
+  --espacio-8: 2rem;
+  --espacio-10: 2.5rem;
+  --espacio-12: 3rem;
+
+  /* Radios */
+  --radio-sm: 0.375rem;
+  --radio-md: 0.75rem;
+  --radio-lg: 1.25rem;
+  --radio-pildora: 999px;
+
+  /* Bordes y sombra */
+  --borde-1: 1px;
+  --borde-2: 2px;
+  --sombra-suave: 0 12px 32px rgba(45, 37, 34, 0.08);
+  --sombra-activa: 0 8px 22px rgba(84, 42, 32, 0.16);
+
+  /* Controles */
+  --altura-control: 3rem;
+  --ancho-sidebar: 15.5rem;
+  --ancho-contenido: 80rem;
+
+  /* Cal.com */
+  --altura-cal-mobile: 38rem;
+  --altura-cal-desktop: 44rem;
+}
