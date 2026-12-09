@@ -76,7 +76,7 @@ export function render() {
   const ruta = rutaActual();
 
   if (ruta === "/login" || ruta === "/") {
-    app.className = "app-shell";
+    app.className = "app-shell app-shell-login";
     app.innerHTML = renderLogin();
     bindLogin();
   } else if (!rutaPrivada(ruta)) {

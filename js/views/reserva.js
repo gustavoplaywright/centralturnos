@@ -38,11 +38,16 @@ function pacientesDisponibles(estado) {
   return [estado.titular, ...estado.familiares].filter(Boolean);
 }
 
-function construirUrlCal(reserva, paciente) {
+function construirUrlCal(reserva, paciente, email) {
   if (!config.calUrl) return null;
   const url = new URL(config.calUrl);
   url.searchParams.set("locale", config.locale);
   url.searchParams.set("name", paciente?.nombreCompleto || "");
+  if (email) {
+    url.searchParams.set("email", email);
+  } else {
+    url.searchParams.delete("email");
+  }
   url.searchParams.set("dni", paciente?.dni || "");
   url.searchParams.set("metadata", JSON.stringify({
     direccion: config.direccion,
@@ -121,7 +126,9 @@ function renderQuien(estado) {
       </div>
       <div class="acciones-reserva">
         <a class="boton boton-secundario" href="#/reservar/tratamiento">Volver atrás</a>
+        <!-- Se reactiva cuando vuelva a habilitarse la gestión de familiares.
         <a class="boton boton-secundario" href="#/perfil">+ Agregar familiar</a>
+        -->
         <button class="boton boton-principal" type="button" id="continuar-cuando"
           ${seleccionado ? "" : "disabled"}>Continuar</button>
       </div>
@@ -133,8 +140,8 @@ function renderCuanto(estado) {
   const paciente = pacientesDisponibles(estado).find(
     (item) => item.id === estado.reserva.pacienteSeleccionadoId
   );
-  const urlCal = construirUrlCal(estado.reserva, paciente);
   const contacto = estado.reserva.contacto;
+  const urlCal = construirUrlCal(estado.reserva, paciente, contacto.email);
   const contactoValido = Boolean(
     config.calUrl &&
     !validarEmail(contacto.email) &&
@@ -155,7 +162,7 @@ function renderCuanto(estado) {
       <section class="panel datos-contacto-turno" aria-labelledby="titulo-datos-contacto">
         <h2 id="titulo-datos-contacto">Tus datos de contacto</h2>
         <p class="descripcion-datos-contacto">
-          Completá tus datos para habilitar la agenda y finalizar la reserva en Cal.com.
+          Completá tus datos para continuar con la reserva del turno
         </p>
         <div class="datos-contacto-guardados" id="datos-contacto-guardados"
           ${contactoValido ? "" : "hidden"}>
@@ -203,7 +210,7 @@ function renderCuanto(estado) {
 
       <p class="aviso-confirmacion-cal" id="aviso-confirmacion-cal"
         ${contactoValido ? "" : "hidden"}>
-        Confirmá el turno una sola vez en Cal.com. Al finalizar, se registrará automáticamente en tu cuenta.
+        Una vez que confirmes el turno te llegará una copia al correo mencionado
       </p>
 
       <div class="acciones-reserva">

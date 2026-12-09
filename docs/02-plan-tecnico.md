@@ -69,11 +69,12 @@ export const config = {
   direccion: "Martín Irigoyen 1009, B1712 Castelar",
   sitioInstitucional: "https://www.odontologiaolivetti.com.ar",
   whatsapp: null,
+  whatsappCancelaciones: "https://wa.me/5491100000000",
   telefonoUrgencias: null
 };
 ```
 
-Los canales reales se deberán asignar cuando el cliente los confirme. Mientras sean `null`, la interfaz no mostrará números ficticios.
+Los canales reales se deberán asignar cuando el cliente los confirme. El enlace ficticio de cancelaciones se limita a la pantalla Contacto y debe reemplazarse antes de publicar; los demás canales permanecen pendientes.
 
 ## 4. Estado JavaScript
 
@@ -242,6 +243,7 @@ La tabla de parámetros deberá adaptarse a los nombres admitidos por Cal.com:
 
 ```text
 name       -> nombre completo del paciente
+email      -> e-mail validado del paciente, autorizado para prellenar el campo
 dni        -> DNI del paciente
 metadata   -> dirección, tratamientos o identificadores admitidos
 notes      -> resumen textual de reserva
@@ -255,12 +257,13 @@ Los nombres exactos solo podrán cerrarse después de validar la configuración 
 Se podrán pre-cargar, según la configuración admitida por Cal.com:
 
 - Nombre del paciente.
+- E-mail de contacto validado en el parámetro `email`.
 - DNI.
 - Lista de tratamientos.
 - Dirección fija.
 - Resumen en notas o metadatos.
 
-No se incluirán E-mail, Celular ni Fecha de nacimiento en la URL hasta una decisión de negocio específica.
+El E-mail de contacto validado se incluirá en el parámetro `email` para prellenar el campo correspondiente de Cal.com, según la decisión explícita del negocio. Celular y fecha de nacimiento no se incluirán.
 
 ### Embebido
 
@@ -293,7 +296,7 @@ La integración escuchará el mensaje `bookingSuccessfulV2` enviado por el ifram
 - Evitar duplicados usando el identificador de Cal.com.
 - Redirigir a Inicio sin pedir una segunda confirmación.
 
-Los datos de contacto se validarán y guardarán antes de mostrar el calendario. No se enviarán E-mail, Celular ni Fecha de nacimiento a Cal.com.
+Los datos de contacto se validarán y guardarán antes de mostrar el calendario. El E-mail validado se enviará en el parámetro `email` para prellenar el campo de Cal.com. Celular y fecha de nacimiento no se enviarán.
 
 ## 10. Validaciones
 

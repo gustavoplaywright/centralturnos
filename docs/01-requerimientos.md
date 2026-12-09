@@ -21,6 +21,7 @@ Los siguientes datos deben permanecer como `[PENDIENTE DE DEFINIR POR EL CLIENTE
 
 - URL exacta del evento de Cal.com.
 - Número real de WhatsApp.
+- El número ficticio temporal para cancelaciones debe estar marcado como prueba y reemplazarse antes de publicar.
 - Número real de teléfono de urgencias.
 - Respuestas reales de las seis FAQ:
   - tratamientos;
@@ -39,7 +40,7 @@ No deben mostrarse números, textos legales ni precios inventados.
 - El widget deberá cargarse en español.
 - La URL podrá construirse dinámicamente con el nombre del paciente, el DNI y la selección de tratamientos.
 - Los datos personales de confirmación deberán validarse y guardarse dentro de una pantalla propia antes de abrir o confirmar el flujo de Cal.com.
-- No se enviará automáticamente ningún dato de E-mail, Celular o Fecha de nacimiento a Cal.com hasta que exista una decisión explícita y verificable del negocio sobre ese envío.
+- El E-mail validado se enviará a Cal.com para prellenar el campo correspondiente, según la decisión explícita del negocio. Celular y fecha de nacimiento no se enviarán.
 
 ## 5. Flujo principal
 
@@ -245,6 +246,7 @@ Cuando exista el evento, la integración deberá incluir como mínimo:
 - DNI del titular o del familiar, cuando Cal.com admita ese dato.
 - Tratamientos seleccionados como una lista.
 - Dirección fija de la clínica como texto de contexto.
+- E-mail de contacto validado, únicamente para prellenar el campo de Cal.com.
 
 Los datos se podrán enviar por parámetros URL o por la configuración admitida por el embed. El campo exacto de cada parámetro dependerá de la documentación y configuración del evento real.
 

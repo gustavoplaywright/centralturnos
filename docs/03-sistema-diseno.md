@@ -192,7 +192,7 @@ No se representa el paso Clínica ni cualquier sede.
 
 ## 15. Contacto y FAQ
 
-- Tarjeta destacada de WhatsApp con estado solo si el número fue confirmado.
+- Tarjeta destacada para cancelar turnos por WhatsApp. Mientras no haya número confirmado, usar solo el enlace ficticio marcado claramente como prueba y reemplazarlo antes de publicar.
 - FAQ como acordeón accesible con `aria-expanded`.
 - Cada respuesta pendiente debe mostrar `[PENDIENTE DE DEFINIR POR EL CLIENTE]`.
 - Botón principal para reservar.

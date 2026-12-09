@@ -114,12 +114,24 @@ textarea,
 }
 
 .login-imagen {
+  position: relative;
   min-height: 14rem;
-  background:
-    linear-gradient(rgba(84, 42, 32, 0.08), rgba(84, 42, 32, 0.08)),
-    var(--color-fondo-calido);
-  background-position: center;
-  background-size: cover;
+  overflow: hidden;
+  background: var(--color-superficie-calida);
+}
+
+.login-imagen img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+.app-shell-login {
+  display: block;
 }
 
 .formulario {
@@ -660,6 +672,20 @@ textarea,
   padding: var(--espacio-6);
 }
 
+.tarjeta-whatsapp-contenido {
+  flex: 1 1 22rem;
+}
+
+.tarjeta-whatsapp-contenido > p {
+  margin-block: var(--espacio-2) var(--espacio-4);
+  color: var(--color-texto-suave);
+}
+
+.tarjeta-whatsapp-contenido .nota-numero-prueba {
+  margin-block: var(--espacio-3) 0;
+  font-size: var(--texto-xs);
+}
+
 .accordion-item div {
   padding: 0 var(--espacio-4) var(--espacio-4);
   color: var(--color-texto-suave);
@@ -749,11 +775,15 @@ textarea,
   }
 
   .login-panel {
+    grid-column: 1;
+    grid-row: 1;
     min-height: 100vh;
     padding: var(--espacio-12);
   }
 
   .login-imagen {
+    grid-column: 2;
+    grid-row: 1;
     min-height: 100vh;
   }
 
@@ -776,6 +806,10 @@ textarea,
   .app-shell {
     display: grid;
     grid-template-columns: var(--ancho-sidebar) minmax(0, 1fr);
+  }
+
+  .app-shell-login {
+    display: block;
   }
 
   .sidebar {

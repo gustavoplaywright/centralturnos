@@ -38,6 +38,7 @@ export function renderPerfil() {
         </div>
       </section>
 
+      <!-- Gestión de familiares desactivada en la versión light; conservar para la futura integración de usuarios.
       <section class="panel bloque-perfil" aria-labelledby="titulo-familiares">
         <div class="encabezado-seccion">
           <h2 id="titulo-familiares">Familiares</h2>
@@ -59,6 +60,7 @@ export function renderPerfil() {
           <button class="boton boton-principal" type="submit">Agregar familiar</button>
         </form>
       </section>
+      -->
     </div>
   `;
 }

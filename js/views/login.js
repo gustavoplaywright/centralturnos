@@ -5,6 +5,14 @@ import { iniciales, normalizarTexto, validarDni, validarNombre } from "../utils.
 export function renderLogin() {
   return `
     <section class="login-layout" aria-labelledby="titulo-login">
+      <div class="login-imagen">
+        <img
+          src="./assets/images/portada-clinica.png"
+          alt="Fachada de Odontología Olivello en Castelar."
+          width="977"
+          height="768"
+          fetchpriority="high">
+      </div>
       <div class="login-panel">
         <div class="logo-clinica" aria-label="Odontología Olivello">Odontología Olivello</div>
         <div>
@@ -25,7 +33,6 @@ export function renderLogin() {
           <button class="boton boton-principal" type="submit">OBTENÉ TU TURNO</button>
         </form>
       </div>
-      <div class="login-imagen" role="img" aria-label="Atención odontológica"></div>
     </section>
   `;
 }

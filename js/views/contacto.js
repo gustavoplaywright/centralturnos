@@ -20,11 +20,14 @@ export function renderContacto() {
       </header>
 
       <section class="tarjeta tarjeta-whatsapp" aria-labelledby="titulo-whatsapp">
-        <div>
-          <h2 id="titulo-whatsapp">WhatsApp</h2>
-          ${config.whatsapp
-            ? `<a class="boton boton-principal" href="${config.whatsapp}">Escribir por WhatsApp</a>`
-            : `<p>[PENDIENTE DE DEFINIR POR EL CLIENTE]</p>`}
+        <div class="tarjeta-whatsapp-contenido">
+          <h2 id="titulo-whatsapp">¿Necesitás cancelar tu turno?</h2>
+          <p>Contactanos por WhatsApp y te ayudamos con la cancelación.</p>
+          <a class="boton boton-principal" href="${config.whatsappCancelaciones}"
+            target="_blank" rel="noopener noreferrer">Solicitar cancelación</a>
+          <p class="nota-numero-prueba">
+            Número ficticio de prueba; se reemplazará cuando se confirme el contacto.
+          </p>
         </div>
         <a class="boton boton-secundario" href="#/reservar/tratamiento">+ RESERVAR UN TURNO</a>
       </section>
