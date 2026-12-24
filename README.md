@@ -4,6 +4,8 @@ Propuesta de una central de turnos para un estudio odontológico. Ofrece un reco
 
 El proyecto funciona como una aplicación web independiente: puede publicarse junto a un sitio existente o enlazarse desde cualquier página web. La identidad visual, los datos de contacto y el calendario se pueden adaptar a cada estudio.
 
+**Sitio online:** [Visitar la central de turnos](https://gustavoplaywright.github.io/centralturnos/)
+
 ## Funcionalidades
 
 - Ingreso con nombre y DNI, con validación en el navegador.
